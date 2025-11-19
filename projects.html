@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projets – Adam Hassan</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="projects-page">
+
+  <nav>
+    <div class="container">
+      <a href="index.html" class="logo"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Acceuil</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="projects.html">Projets</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container projects-page-content">
+    <h1>𝑀𝑒𝑠 𝑃𝑟𝑜𝑗𝑒𝑡𝑠</h1>
+
+    <!-- Flèche de scroll vers le bas -->
+    <div class="scroll-down-arrow" onclick="smoothScrollTo('.projects-grid')">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+
+    <section class="projects-grid">
+      <!-- Projet 1 -->
+      <div class="project-card">
+        <img src="img/iis.png" alt="Serveur IIS & Reverse Proxy" class="project-image">
+        <div class="project-content">
+          <h3>Serveur IIS & Reverse Proxy</h3>
+          <p>Installation et configuration d’un serveur IIS sous Windows Server dans Hyper-V. Mise en place d’un reverse proxy avec sécurité réseau (DMZ, NAT).</p>
+        </div>
+      </div>
+
+      <!-- Projet 2 -->
+      <div class="project-card">
+        <img src="img/pharma.png" alt="Application Web Pharmaceutique" class="project-image">
+        <div class="project-content">
+          <h3>Application Web Pharmaceutique</h3>
+          <p>Développement d’une application pour digitaliser les processus métiers d’une entreprise pharmaceutique. Connexion à une API REST, filtrage dynamique, tri et affichage responsive.</p>
+        </div>
+      </div>
+
+      <!-- Projet 3 -->
+      <div class="project-card">
+        <img src="img/portfolio.png" alt="Portfolio en Ligne (2024)" class="project-image">
+        <div class="project-content">
+          <h3>Portfolio en Ligne (2024)</h3>
+          <p>Projet personnel : création d’un portfolio interactif avec vidéo en fond d’écran, design moderne et optimisé pour les recruteurs.</p>
+        </div>
+      </div>
+
+      <!-- Projet 4 -->
+      <div class="project-card">
+        <img src="img/school.png" alt="Base de Données Scolaire" class="project-image">
+        <div class="project-content">
+          <h3>Base de Données Scolaire</h3>
+          <p>Conception du MCD/MRD, génération du script SQL et déploiement sur phpMyAdmin pour un établissement scolaire.</p>
+        </div>
+      </div>
+      <!-- Projet 5 -->
+      <div class="project-card">
+        <img src="img/app.png" alt="Application de Gestion Multi-Boutiques" class="project-image">
+        <div class="project-content">
+          <h3>Application de Gestion Multi-Boutiques</h3>
+          <p>Conception d’une application centralisée pour la supervision de 11 points de vente. Authentification des responsables, saisie quotidienne des données (ventes, dépenses, incidents) et affichage consolidé pour le gérant avec système d’alertes et base de données MySQL.</p>
+        </div>
+      </div>
+       <!-- Projet 6 -->
+         <div class="project-card">
+        <img src="img/ia.png" alt="Application de Gestion Multi-Boutiques" class="project-image">
+        <div class="project-content">
+          <h3>Projet IA– Détection d’objets</h3>
+          <p>Projet d’IA visant à détecter et localiser des objets dans des images. Création de cartes de probabilité et prédiction des coordonnées des boîtes de délimitation via un modèle de régression. </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Adam Hassan – Portfolio professionnel</p>
+  </footer>
+
+  <!-- Script pour le scroll doux -->
+  <script>
+    function smoothScrollTo(target) {
+      document.querySelector(target).scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+    
+  </script>
+
+</body>
+</html>

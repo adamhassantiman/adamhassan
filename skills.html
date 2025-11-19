@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compétences – Adam Hassan</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* Style pour le fond flouté */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Style pour la fenêtre popup */
+    .modal {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .modal-icon {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-left: 10px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray);
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: var(--primary);
+    }
+
+    .modal-content {
+      line-height: 1.6;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Effet hover sur les cartes */
+    .skill-card {
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+<body class="skills-page">
+
+  <nav>
+    <div class="container">
+      <a href="index.html" class="logo"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Acceuil</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="projects.html">Projets</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container skills-page-content">
+    <h1>𝑀𝑒𝑠 𝐶𝑜𝑚𝑝𝑒́𝑡𝑒𝑛𝑐𝑒𝑠</h1>
+
+    <!-- Flèche de scroll vers le bas -->
+    <div class="scroll-down-arrow" onclick="smoothScrollTo('.category-section')">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+
+    <!-- Développement Web -->
+    <section class="category-section">
+      <h2>  𝐷𝑒́𝑣𝑒𝑙𝑜𝑝𝑝𝑒𝑚𝑒𝑛𝑡 𝑊𝑒𝑏</h2>
+      <div class="skills-grid">
+        <div class="skill-card" onclick="openModal('html-modal')">
+          <img src="img/html.png" alt="HTML" width="50" height="50">
+          <h3>HTML</h3>
+          <p>Langage de structure permettant de concevoir la base des pages web.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('css-modal')">
+          <img src="img/css.png" alt="CSS" width="50" height="50">
+          <h3>CSS</h3>
+          <p>Langage de style dédié à la mise en forme et à la présentation visuelle des sites web.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('php-modal')">
+          <img src="img/php.png" alt="PHP" width="50" height="50">
+          <h3>PHP</h3>
+          <p>Langage côté serveur utilisé pour créer des sites dynamiques et gérer les interactions avec les bases de données.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('react-modal')">
+          <img src="img/react.png" alt="React.js" width="50" height="50">
+          <h3>React.js</h3>
+          <p>Bibliothèque JavaScript dédiée à la création d’interfaces web modernes et réactives.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('node-modal')">
+          <img src="img/node.png" alt="Node.js" width="50" height="50">
+          <h3>Node.js</h3>
+          <p>Environnement d’exécution JavaScript côté serveur pour les applications rapides et évolutives.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programmation -->
+    <section class="category-section">
+      <h2>  𝑃𝑟𝑜𝑔𝑟𝑎𝑚𝑚𝑎𝑡𝑖𝑜𝑛</h2>
+      <div class="skills-grid">
+        <div class="skill-card" onclick="openModal('python-modal')">
+          <img src="img/python.png" alt="Python" width="50" height="50">
+          <h3>Python</h3>
+          <p>Langage de référence pour la data science, l’intelligence artificielle et l’automatisation.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('c-modal')">
+          <img src="img/C.png" alt="C" width="50" height="50">
+          <h3>C</h3>
+          <p>Langage bas niveau performant, utilisé pour le développement système et embarqué.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('javascript-modal')">
+          <img src="img/javascript.png" alt="JavaScript" width="50" height="50">
+          <h3>JavaScript</h3>
+          <p>Langage de programmation permettant d’ajouter de l’interactivité et du dynamisme aux interfaces web.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('java-modal')">
+          <img src="img/java.png" alt="Java" width="50" height="50">
+          <h3>Java</h3>
+          <p> langage de programmation multiplateforme et orienté objet populaire.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Virtualisation -->
+    <section class="category-section">
+      <h2> 𝑉𝑖𝑟𝑡𝑢𝑎𝑙𝑖𝑠𝑎𝑡𝑖𝑜𝑛</h2>
+      <div class="skills-grid">
+        <div class="skill-card" onclick="openModal('vmware-modal')">
+          <img src="img/virtualization.png" alt="VMware" width="50" height="50">
+          <h3>VMware</h3>
+          <p>Plateforme de virtualisation permettant de créer, gérer et exécuter plusieurs machines virtuelles sur un même système.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('packettracer-modal')">
+          <img src="img/packettracer.png" alt="Packet Tracer" width="50" height="50">
+          <h3>Packet Tracer</h3>
+          <p>Outil de simulation réseau développé par Cisco pour concevoir et tester des architectures réseau en environnement virtuel.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('cisco-modal')">
+          <img src="img/cisco.png" alt="Cisco" width="50" height="50">
+          <h3>Cisco</h3>
+          <p>Ensemble de solutions réseau professionnelles utilisées pour la configuration, la gestion et la sécurisation des infrastructures informatiques.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('putty-modal')">
+          <img src="img/putty.png" alt="PuTTY" width="50" height="50">
+          <h3>PuTTY</h3>
+          <p>Client SSH et Telnet permettant d’établir des connexions sécurisées vers des serveurs distants.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('winscp-modal')">
+          <img src="img/WinSCP.png" alt="WinSCP" width="50" height="50">
+          <h3>WinSCP</h3>
+          <p>Logiciel de transfert de fichiers sécurisé via SSH, SFTP ou FTP entre un poste local et un serveur.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Systèmes et Réseaux -->
+    <section class="category-section">
+      <h2> 𝑆𝑦𝑠𝑡𝑒̀𝑚𝑒𝑠 𝑒𝑡 𝑅𝑒́𝑠𝑒𝑎𝑢𝑥</h2>
+      <div class="skills-grid">
+        <div class="skill-card" onclick="openModal('linux-modal')">
+          <img src="img/linux.png" alt="Linux" width="50" height="50">
+          <h3>Linux</h3>
+          <p>Système d’exploitation open source utilisé pour l’administration de serveurs, la sécurité et le déploiement d’applications.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('windows-modal')">
+          <img src="img/windows.png" alt="Windows" width="50" height="50">
+          <h3>Windows</h3>
+          <p>Système d’exploitation polyvalent pour la gestion des postes utilisateurs et serveurs en environnement professionnel.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('androidios-modal')">
+          <img src="img/androidios.png" alt="Android/iOS" width="50" height="50">
+          <h3>Android/iOS</h3>
+          <p>Développement mobile et gestion</p>
+        </div>
+        <div class="skill-card" onclick="openModal('kali-modal')">
+          <img src="img/kali.png" alt="kali linux" width="50" height="50">
+          <h3>kali linux</h3>
+          <p>Distribution Linux spécialisée dans la cybersécurité, utilisée pour l’analyse réseau, les tests de pénétration et l’audit de sécurité.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Base de données -->
+    <section class="category-section">
+      <h2>𝐵𝑎𝑠𝑒 𝑑𝑒 𝑑𝑜𝑛𝑛𝑒́𝑒𝑠</h2>
+      <div class="skills-grid">
+        <div class="skill-card" onclick="openModal('mysql-modal')">
+          <img src="img/sql.jpg" alt="SQL" width="50" height="50">
+          <h3>MySQL</h3>
+          <p>Langage standard pour la gestion, la manipulation et la requête de bases de données relationnelles.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('sqlserver-modal')">
+          <img src="img/vba.jpg" alt="VBA Excel" width="50" height="50">
+          <h3>Microsoft SQL Server</h3>
+          <p>Il permet de stocker, gérer, analyser et sécuriser les données d’une entreprise.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conception & UX/UI -->
+    <section class="category-section">
+      <h2>𝑂𝑢𝑡𝑖𝑙𝑠 𝑑𝑒 𝑑𝑒́𝑣𝑒𝑙𝑜𝑝𝑝𝑒𝑚𝑒𝑛𝑡 𝑒𝑡 𝑡𝑒𝑐ℎ𝑛𝑜𝑙𝑜𝑔𝑖𝑒𝑠</h2>
+      <div class="skills-grid">
+        <div class="skill-card" onclick="openModal('figma-modal')">
+          <img src="img/figma.png" alt="Figma" width="50" height="50">
+          <h3>Figma</h3>
+          <p>Prototypage et design collaboratif</p>
+        </div>
+        <div class="skill-card" onclick="openModal('drawio-modal')">
+          <img src="img/drawio.png" alt="Draw.io" width="50" height="50">
+          <h3>Draw.io</h3>
+          <p>Diagrammes et schémas techniques</p>
+        </div>
+        <div class="skill-card" onclick="openModal('docker-modal')">
+          <img src="img/docker.png" alt="Docker" width="50" height="50">
+          <h3>Docker</h3>
+          <p>Plateforme de conteneurisation facilitant le déploiement et la portabilité des applications.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('git-modal')">
+          <img src="img/git.png" alt="Git" width="50" height="50">
+          <h3>git</h3>
+          <p>Système de gestion de versions permettant le suivi, la collaboration et le contrôle des modifications de code.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('wordpress-modal')">
+          <img src="img/wordpress.png" alt="WordPress" width="50" height="50">
+          <h3>WordPress</h3>
+          <p>CMS open source permettant de concevoir, personnaliser et gérer des sites web dynamiques.</p>
+        </div>
+        <div class="skill-card" onclick="openModal('github-modal')">
+          <img src="img/github.png" alt="GitHub" width="50" height="50">
+          <h3>github</h3>
+          <p>Plateforme collaborative d’hébergement de projets et de gestion du code source basée sur Git.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bureautique -->
+    <section class="category-section">
+      <h2> 𝐵𝑢𝑟𝑒𝑎𝑢𝑡𝑖𝑞𝑢𝑒</h2>
+      <div class="skills-grid">
+        <div class="skill-card" onclick="openModal('word-modal')">
+          <img src="img/word.png" alt="Word" width="50" height="50">
+          <h3>Word</h3>
+          <p>Rédaction et mise en page</p>
+        </div>
+        <div class="skill-card" onclick="openModal('excel-modal')">
+          <img src="img/excel.png" alt="Excel" width="50" height="50">
+          <h3>Excel</h3>
+          <p>Analyse de données et tableaux croisés</p>
+        </div>
+        <div class="skill-card" onclick="openModal('teams-modal')">
+          <img src="img/teams.jpg" alt="Teams" width="50" height="50">
+          <h3>Teams</h3>
+          <p>Collaboration et visioconférence</p>
+        </div>
+        <div class="skill-card" onclick="openModal('PowerPoint-modal')">
+          <img src="img/Powerpoint.png" alt="Powerpoint" width="50" height="50">
+          <h3>PowerPoint</h3>
+          <p>Création de présentations (diapositives, animations, schémas)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diplômes & Formations -->
+    <section class="education-section">
+      <h2>  𝕯𝖎𝖕𝖑𝖔̂𝖒𝖊𝖘 & 𝕱𝖔𝖗𝐦𝖆𝖙𝖎𝖔𝖓𝖘</h2>
+      <div class="education-list">
+        <div class="education-item">
+          <div class="degree">ESGI – École Supérieure de Génie Informatique</div>
+          <div class="period">2024 – En cours</div>
+        </div>
+        <div class="education-item">
+          <div class="degree">Baccalauréat – Mention Bien</div>
+          <div class="period">2022 – 2023</div>
+        </div>
+        <div class="education-item">
+          <div class="degree">Brevet d’Études Fondamentales (BEF)</div>
+          <div class="period">2019 – 2020</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Adam Hassan – Portfolio professionnel</p>
+  </footer>
+
+  <!-- Script pour le scroll doux et les modals -->
+  <script>
+    function smoothScrollTo(target) {
+      document.querySelector(target).scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      const overlay = document.createElement('div');
+      overlay.className = 'modal-overlay';
+      overlay.innerHTML = `
+        <div class="modal">
+          <div class="modal-header">
+            <h3 class="modal-title">${modal.dataset.title}</h3>
+            <img src="${modal.dataset.icon}" alt="${modal.dataset.title}" class="modal-icon">
+            <button class="modal-close" onclick="closeModal('${modalId}')">×</button>
+          </div>
+          <div class="modal-content">
+            ${modal.innerHTML}
+          </div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+      overlay.style.display = 'flex';
+    }
+
+    function closeModal(modalId) {
+      const overlay = document.querySelector('.modal-overlay');
+      if (overlay) {
+        overlay.remove();
+      }
+    }
+
+    // Ajoute un listener pour fermer le modal en cliquant en dehors
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('modal-overlay')) {
+        e.target.remove();
+      }
+    });
+  </script>
+
+  <!-- Modals cachés -->
+  <div id="html-modal" style="display: none;" data-title="HTML" data-icon="img/html.png">
+    <p>Langage de structure permettant de concevoir la base des pages web. <br><br>J'utilise HTML pour créer des structures sémantiques, accessibles et optimisées pour le SEO. J'ai travaillé sur plusieurs projets où j'ai implémenté des formulaires, des tables, des listes et des éléments multimédias.</p>
+  </div>
+
+  <div id="css-modal" style="display: none;" data-title="CSS" data-icon="img/css.png">
+    <p>Langage de style dédié à la mise en forme et à la présentation visuelle des sites web.<br><br> J’utilise CSS pour concevoir des interfaces modernes, responsives et cohérentes. J’ai travaillé sur des mises en page flexibles, des animations simples et des designs adaptés aux mobiles.</p>
+  </div>
+
+  <div id="php-modal" style="display: none;" data-title="PHP" data-icon="img/php.png">
+    <p>Langage côté serveur utilisé pour créer des sites dynamiques et gérer les interactions avec les bases de données.<br><br> J’utilise PHP pour développer des systèmes dynamiques connectés à des bases de données MySQL. J’ai réalisé des pages sécurisées, des traitements de formulaires, des sessions utilisateurs et des fonctionnalités CRUD.</p>
+  </div>
+
+  <div id="react-modal" style="display: none;" data-title="React.js" data-icon="img/react.png">
+    <p>Bibliothèque JavaScript dédiée à la création d’interfaces web modernes et réactives.<br><br> J’utilise React.js pour créer des interfaces interactives basées sur des composants réutilisables. J’ai construit des vues dynamiques, géré les états et consommé des API externes via fetch et axios.</p>
+  </div>
+
+  <div id="node-modal" style="display: none;" data-title="Node.js" data-icon="img/node.png">
+    <p>Environnement d’exécution JavaScript côté serveur pour les applications rapides et évolutives.<br><br> J’utilise Node.js pour créer des scripts serveurs rapides et des API REST. J’ai manipulé des routes, géré des requêtes HTTP et utilisé des modules NPM dans des projets web simples.</p>
+  </div>
+
+  <div id="python-modal" style="display: none;" data-title="Python" data-icon="img/python.png">
+    <p>Langage de référence pour la data science, l’intelligence artificielle et l’automatisation.<br><br> J’utilise Python pour automatiser des tâches, analyser des données et créer des scripts efficaces. J’ai travaillé sur des projets d’apprentissage avec boucles, fichiers, fonctions et manipulation de données.</p>
+  </div>
+
+  <div id="c-modal" style="display: none;" data-title="C" data-icon="img/C.png">
+    <p>Langage bas niveau performant, utilisé pour le développement système et embarqué. <br><br>J’utilise le langage C pour comprendre le fonctionnement bas niveau, la gestion mémoire et les structures. J’ai réalisé des programmes utilisant pointeurs, tableaux, conditions et boucles imbriquées.</p>
+  </div>
+
+  <div id="javascript-modal" style="display: none;" data-title="JavaScript" data-icon="img/javascript.png">
+    <p>Langage de programmation permettant d’ajouter de l’interactivité et du dynamisme aux interfaces web. <br><br>J’utilise JavaScript pour dynamiser les pages web et interagir avec le DOM. J’ai travaillé sur des appels API, des événements utilisateurs, des formulaires dynamiques et des interfaces interactives.</p>
+  </div>
+  
+  <div id="java-modal" style="display: none;" data-title="Java" data-icon="img/java.png">
+    <p>Langage de programmation permettant d’ajouter de l’interactivité et du dynamisme aux interfaces web.<br><br> J’utilise Java pour développer des applications structurées et orientées objet. J’ai travaillé sur des programmes console, la manipulation de classes, d’objets et des algorithmes de gestion.</p>
+  </div>
+
+  <div id="vmware-modal" style="display: none;" data-title="VMware" data-icon="img/virtualization.png">
+    <p>Plateforme de virtualisation permettant de créer, gérer et exécuter plusieurs machines virtuelles sur un même système.<br><br> J’utilise VMware pour créer et gérer des machines virtuelles dans mes environnements de tests. J’ai réalisé des configurations système, des simulations réseau et des projets Windows Server/Linux.</p>
+  </div>
+
+  <div id="packettracer-modal" style="display: none;" data-title="Packet Tracer" data-icon="img/packettracer.png">
+    <p>Outil de simulation réseau développé par Cisco pour concevoir et tester des architectures réseau en environnement virtuel.<br><br> J'ai utilisé Packet Tracer pour simuler des réseaux locaux, configurer des routeurs et commutateurs, et mettre en place des protocoles comme OSPF et VLAN. Cet outil m'a permis de préparer mes certifications Cisco.</p>
+  </div>
+
+  <div id="cisco-modal" style="display: none;" data-title="Cisco" data-icon="img/cisco.png">
+    <p>Ensemble de solutions réseau professionnelles utilisées pour la configuration, la gestion et la sécurisation des infrastructures informatiques.<br><br>J’utilise les solutions Cisco pour configurer et administrer des équipements réseau. J’ai travaillé sur des interfaces CLI, la configuration IP, le routage statique et les protocoles de base.</p>
+  </div>
+
+  <div id="putty-modal" style="display: none;" data-title="PuTTY" data-icon="img/putty.png">
+    <p>Client SSH et Telnet permettant d’établir des connexions sécurisées vers des serveurs distants. <br><br>J'ai utilisé PuTTY pour administrer des serveurs Linux, exécuter des commandes en ligne de commande, et transférer des fichiers via SCP. Cet outil est essentiel pour la gestion à distance des infrastructures.</p>
+  </div>
+
+  <div id="winscp-modal" style="display: none;" data-title="WinSCP" data-icon="img/WinSCP.png">
+    <p>Logiciel de transfert de fichiers sécurisé via SSH, SFTP ou FTP entre un poste local et un serveur.<br><br> J'ai utilisé WinSCP pour transférer des fichiers entre mon ordinateur et des serveurs distants, gérer des permissions de fichiers, et automatiser des transferts via des scripts. Cet outil est indispensable pour le déploiement d'applications web.</p>
+  </div>
+
+  <div id="linux-modal" style="display: none;" data-title="Linux" data-icon="img/linux.png">
+    <p>Système d’exploitation open source utilisé pour l’administration de serveurs, la sécurité et le déploiement d’applications. <br><br>J'ai installé et configuré plusieurs distributions Linux (Ubuntu, CentOS, Kali), géré des services système, et sécurisé des serveurs avec des pare-feux et des clés SSH. J'ai également automatisé des tâches avec des scripts Bash.</p>
+  </div>
+
+  <div id="windows-modal" style="display: none;" data-title="Windows" data-icon="img/windows.png">
+    <p>Système d’exploitation polyvalent pour la gestion des postes utilisateurs et serveurs en environnement professionnel.<br><br> J’utilise Windows pour gérer des postes utilisateurs et travailler sur des projets avec Active Directory, IIS et divers outils d’administration.</p>
+  </div>
+
+  <div id="androidios-modal" style="display: none;" data-title="Android/iOS" data-icon="img/androidios.png">
+    <p>Développement mobile et gestion. J'ai développé des applications mobiles natives pour Android avec Java/Kotlin et pour iOS avec Swift. <br><br>J'ai également utilisé Flutter pour créer des applications cross-platform. Mes projets incluent une application de messagerie et un agenda personnel.</p>
+  </div>
+
+  <div id="kali-modal" style="display: none;" data-title="Kali Linux" data-icon="img/kali.png">
+    <p>Distribution Linux spécialisée dans la cybersécurité, utilisée pour l’analyse réseau, les tests de pénétration et l’audit de sécurité. <br><br>J'ai utilisé Kali Linux pour effectuer des scans de vulnérabilités, des attaques de type man-in-the-middle, et des audits de sécurité. J'ai également utilisé des outils comme Nmap, Metasploit et Wireshark.</p>
+  </div>
+
+  <div id="mysql-modal" style="display: none;" data-title="MySQL" data-icon="img/sql.jpg">
+    <p>Langage standard pour la gestion, la manipulation et la requête de bases de données relationnelles. <br><br>J'ai conçu et implémenté plusieurs bases de données MySQL, y compris des schémas relationnels, des vues, des procédures stockées et des déclencheurs. J'ai également optimisé les performances des requêtes et assuré la sécurité des données.</p>
+  </div>
+
+  <div id="sqlserver-modal" style="display: none;" data-title="Microsoft SQL Server" data-icon="img/vba.jpg">
+    <p>Il permet de stocker, gérer, analyser et sécuriser les données d’une entreprise. <br><br>J'ai utilisé SQL Server pour créer des bases de données transactionnelles, implémenter des fonctions et procédures stockées, et générer des rapports avec SSRS. J'ai également travaillé avec des outils d'intégration comme SSIS.</p>
+  </div>
+
+  <div id="figma-modal" style="display: none;" data-title="Figma" data-icon="img/figma.png">
+    <p>Prototypage et design collaboratif. J'ai utilisé Figma pour créer des wireframes, des maquettes haute fidélité et des prototypes interactifs. <br><br>J'ai collaboré avec des équipes multidisciplinaires pour itérer rapidement sur les designs et recueillir des feedbacks. Figma m'a permis de produire des designs accessibles et responsive.</p>
+  </div>
+
+  <div id="drawio-modal" style="display: none;" data-title="Draw.io" data-icon="img/drawio.png">
+    <p>Diagrammes et schémas techniques.<br><br> J'ai utilisé Draw.io pour créer des diagrammes UML, des architectures logicielles, des flux de travail et des schémas réseau. Cet outil m'a aidé à visualiser les concepts complexes et à communiquer efficacement avec les équipes techniques.</p>
+  </div>
+
+  <div id="docker-modal" style="display: none;" data-title="Docker" data-icon="img/docker.png">
+    <p>Plateforme de conteneurisation facilitant le déploiement et la portabilité des applications.<br><br> J'ai utilisé Docker pour containeriser des applications web, créer des images personnalisées, et gérer des volumes et réseaux. J'ai également utilisé Docker Compose pour orchestrer plusieurs conteneurs.</p>
+  </div>
+
+  <div id="git-modal" style="display: none;" data-title="Git" data-icon="img/git.png">
+    <p>Système de gestion de versions permettant le suivi, la collaboration et le contrôle des modifications de code. <br><br>J'ai utilisé Git pour gérer des projets individuels et en équipe, créer des branches, fusionner des pull requests, et résoudre des conflits. J'ai également travaillé avec GitHub Actions pour l'intégration continue.</p>
+  </div>
+
+  <div id="wordpress-modal" style="display: none;" data-title="WordPress" data-icon="img/wordpress.png">
+    <p>CMS open source permettant de concevoir, personnaliser et gérer des sites web dynamiques. <br><br>J'ai créé plusieurs sites WordPress, personnalisé des thèmes, développé des plugins et optimisé les performances. J'ai également mis en place des solutions de sécurité et de sauvegarde.</p>
+  </div>
+
+  <div id="github-modal" style="display: none;" data-title="GitHub" data-icon="img/github.png">
+    <p>Plateforme collaborative d’hébergement de projets et de gestion du code source basée sur Git. <br><br>J'ai utilisé GitHub pour héberger mes projets, collaborer avec d'autres développeurs, et utiliser des fonctionnalités comme Issues, Projects et Actions. J'ai également publié des packages NPM et des workflows CI/CD.</p>
+  </div>
+
+  <div id="word-modal" style="display: none;" data-title="Word" data-icon="img/word.png">
+    <p>Rédaction et mise en page. J'ai utilisé Word pour créer des documents professionnels, des rapports techniques, des présentations et des guides d'utilisation. <br><br>J'ai maîtrisé les styles, les tableaux, les références croisées et les sommaires automatiques. Word m'a permis de produire des documents clairs et bien structurés.</p>
+  </div>
+
+  <div id="excel-modal" style="display: none;" data-title="Excel" data-icon="img/excel.png">
+    <p>Analyse de données et tableaux croisés. <br><br>J'ai utilisé Excel pour traiter des données, créer des graphiques, des tableaux croisés dynamiques et des formules complexes.J'ai également automatisé des tâches avec VBA et utilisé Power Query pour importer et nettoyer des données.</p>
+  </div>
+
+  <div id="teams-modal" style="display: none;" data-title="Teams" data-icon="img/teams.jpg">
+    <p>Collaboration et visioconférence.<br><br> J'ai utilisé Teams pour organiser des réunions, partager des fichiers, collaborer en temps réel et gérer des projets avec des kanbans. Teams m'a permis de travailler efficacement en équipe, même à distance.</p>
+  </div>
+
+  <div id="PowerPoint-modal" style="display: none;" data-title="Teams" data-icon="img/Powerpoint.png">
+    <p>Création de présentations (diapositives, animations, schémas).<br><br> J’ai utilisé PowerPoint pour concevoir des présentations professionnelles en intégrant des schémas, des graphiques, des animations et des transitions. J’ai également structuré des supports visuels destinés à des réunions, exposés ou démonstrations, afin de communiquer de manière claire et impactante..</p>
+  </div>
+
+</body>
+</html>

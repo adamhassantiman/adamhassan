@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – Adam Hassan</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+ <nav>
+  <div class="container">
+    <a href="index.html" class="logo"></a>
+    <ul class="nav-links">
+      <li><a href="index.html"> Acceuil</a></li>
+      <li><a href="skills.html">Compétences</a></li>
+      <li><a href="projects.html">Projets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <main class="container contact-page">
+    <h1>𝐶𝑜𝑛𝑡𝑎𝑐𝑡𝑒𝑧-𝑚𝑜𝑖</h1>
+
+    <form id="contactForm" class="contact-form">
+      <input type="name" id="name" placeholder="Votre Nom" required>
+      <input type="email" id="email" placeholder="Votre email" required>
+      <textarea id="message" placeholder="Votre message" rows="5" required></textarea>
+      <button type="submit">Envoyer</button>
+    </form>
+
+    <div id="successMessage" class="success-message" style="display: none;">
+      Message envoyé avec succès !
+    </div>
+
+    <div class="social-links">
+      <h3>Retrouvez-moi aussi sur :</h3>
+      <a href="https://linkedin.com/in/adamhassantiman/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/adamhassantiman" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="tel:+33622480730" aria-label="Appeler via WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://twitter.com/Adamhassantiman" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="https://instagram.com/adam_htiman" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="mailto:adamhassantiman23@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+  </main>
+
+<footer class="footer">
+    <p>&copy; 2025 Adam Hassan – Portfolio professionnel</p>
+  </footer>
+  <script src="js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adam Hassan – Développeur Full-Stack</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <!-- Navigation centrée -->
+  <nav>
+    <div class="container">
+      <ul class="nav-links">
+        <li><a href="index.html">Acceuil</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="projects.html">Projets</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Texte de bienvenue tapé en temps réel (en haut, centré) -->
+  <div class="hero-welcome">
+    <h2 class="hero-name">𝐴𝑑𝑎𝑚 𝐻𝑎𝑠𝑠𝑎𝑛</h2>
+    <h1 id="typewriter"></h1>
+    <!-- Flèche de défilement vers le contenu principal -->
+    <div class="scroll-down-arrow" onclick="smoothScrollTo('.home-content')">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </div>
+
+  <!-- Contenu principal (photo + intro) -->
+  <main class="home">
+    <div class="home-content">
+      <img src="img/adams.jpg" alt="Photo d'Adam Hassan, développeur full-stack" class="profile-pic">
+      <p class="intro">
+Développeur polyvalent en Intelligence Artificielle, web et réseau, je mets en œuvre des projets concrets et innovants. Je m’intéresse à toutes les technologies qui permettent de transformer les idées en solutions fiables.      </p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Adam Hassan – Portfolio professionnel</p>
+  </footer>
+
+  <!-- Script d'effet machine à écrire + scroll -->
+<script>
+  const text = "Bienvenue sur mon site ! Découvrez mes projets, mes compétences et ma passion pour le développement web.";
+  const typewriterElement = document.getElementById("typewriter");
+
+  function typeWriter() {
+    let i = 0;
+    typewriterElement.innerHTML = ''; // Efface le texte précédent
+
+    function type() {
+      if (i < text.length) {
+        typewriterElement.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 20);
+      }
+    }
+
+    type();
+  }
+
+  function smoothScrollTo(target) {
+    document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Premier affichage au chargement
+  window.addEventListener('DOMContentLoaded', () => {
+    typeWriter();
+    // Répète toutes les 6 secondes (6000 ms)
+    setInterval(typeWriter, 6000);
+  });
+</script>
+</body>
+</html>
